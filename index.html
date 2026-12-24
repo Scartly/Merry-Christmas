@@ -234,7 +234,7 @@
       <div class="gift-card" onclick="openModal('modal-carta')">
         <span class="gift-icon">💌</span>
         <div class="gift-title">Regalo 1</div>
-        <div class="gift-hint">Una carta para ti</div>
+        <div class="gift-hint">Un mensaje bonito para ti</div>
       </div>
 
       <div class="gift-card" onclick="openModal('modal-fotos')">
@@ -254,7 +254,7 @@
     <audio id="bg-music" loop preload="metadata" src="Sia%20-%20Snowman%20%5BOfficial%20Video%5D%20-%20Sia.mp3"></audio>
   </div>
 
-  <!-- MODAL 1: CARTA -->
+  <!-- MODAL 1: MENSAJE BONITO -->
   <div id="modal-carta" class="modal-overlay" onclick="closeOnOutside(event, 'modal-carta')">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal('modal-carta')">&times;</button>
@@ -302,6 +302,101 @@
   </div>
 
   <script>
-    const letterText = `Hola amor,
+    const letterText = `Mi amor,
 
-Sé que hoy no podemos abrazarnos en persona, pero quería que sintieras que estoy ahí contigo celebrando
+Si hoy pudiera pedir un solo deseo navideño, sería tenerte acá al lado para darte el abrazo más largo del mundo. No importa cuántos kilómetros nos separen: cada mensaje tuyo, cada risa en llamada y cada momento que construimos juntos hacen que valga la pena esperar.
+
+Gracias por ser mi lugar seguro, por acompañarme en los días buenos y en los cansados, y por hacer que este año —y todos estos años— se sientan tan especiales.
+
+Ojalá esta noche te llene de paz, alegría y de la certeza de que te pienso y te amo muchísimo.
+
+¡Feliz Navidad, mi vida! ❤️✨`;
+
+    let typingStarted = false;
+
+    function typeWriter() {
+      const target = document.getElementById('typed-letter');
+      target.textContent = '';
+      let i = 0;
+      function type() {
+        if (i < letterText.length) {
+          target.textContent += letterText.charAt(i);
+          i++;
+          setTimeout(type, 28);
+        }
+      }
+      type();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      if (id === 'modal-carta' && !typingStarted) {
+        typingStarted = true;
+        typeWriter();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeOnOutside(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      if (audio.paused) {
+        audio.play()
+          .then(() => { btn.textContent = '⏸️ Pausar Sia - Snowman'; })
+          .catch(() => alert('No se pudo reproducir el MP3. Espera a que GitHub Pages termine de actualizar y recarga la página.'));
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 Reproducir Sia - Snowman';
+      }
+    }
+
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let width, height, flakes = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 80; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1,
+        d: Math.random() * 1 + 0.5
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      for (let f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      for (let f of flakes) {
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.5;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
